@@ -246,6 +246,79 @@ footer a:hover{color:var(--yellow)}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:36px;padding-top:20px;font-size:.8rem;color:#CBB894;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:860px){.foot-grid{grid-template-columns:1fr}}
 
+/* ---------- LOGIN / OTP ---------- */
+.nav-auth{position:relative;flex:none}
+.nav-login{background:transparent;border:2px solid var(--yellow);color:var(--yellow);font-family:'Inter',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.nav-login:hover{background:rgba(255,197,49,.15)}
+.nav-login.logged{border-color:rgba(255,255,255,.75);color:#fff}
+.nav-user-menu{position:absolute;top:calc(100% + 12px);right:0;background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.35);padding:16px;min-width:215px;display:none;z-index:260}
+.nav-user-menu.open{display:block}
+.nav-user-menu .num-name{font-weight:800;color:var(--maroon);font-size:.95rem}
+.nav-user-menu .num-phone{font-size:.8rem;color:var(--muted);margin:2px 0 12px}
+.nav-user-menu button{width:100%;border:none;background:var(--maroon);color:#fff;font-weight:700;font-size:.82rem;padding:10px;border-radius:10px;cursor:pointer;font-family:'Inter',sans-serif}
+.nav-user-menu button:hover{background:var(--maroon2)}
+.login-overlay{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(600px 400px at 50% 36%,rgba(255,197,49,.14),transparent 60%),radial-gradient(900px 700px at 50% 55%,rgba(122,26,26,.55),transparent 72%),rgba(26,4,4,.87)}
+.login-overlay.open{display:flex}
+.login-card{background:#141414;border:1px solid #2b2b2b;border-radius:28px;width:100%;max-width:430px;padding:36px 34px 30px;color:#f5f5f5;box-shadow:0 40px 90px rgba(0,0,0,.6);position:relative;max-height:calc(100vh - 36px);overflow-y:auto}
+.login-close{position:absolute;top:13px;right:16px;background:none;border:none;color:#8a8a8a;font-size:1.55rem;cursor:pointer;line-height:1;padding:4px;z-index:5}
+.login-close:hover{color:#fff}
+.lg-logo{display:flex;align-items:center;gap:10px}
+.lg-logo .lname{font-family:'Oswald',sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:.05em;line-height:1;color:#fff;display:block}
+.lg-logo .ltag{font-size:.54rem;font-weight:700;letter-spacing:.24em;color:var(--yellow);margin-top:3px;display:block}
+.lg-h{font-family:'Oswald',sans-serif;font-size:1.55rem;font-weight:600;color:#fff;text-transform:none;letter-spacing:.01em;margin:16px 0 6px}
+.lg-h.green{color:#22c55e}
+.lg-sub{color:#a3a3a3;font-size:.9rem;line-height:1.55}
+.lg-field{margin-top:18px}
+.lg-field label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#a3a3a3;margin-bottom:8px}
+.lg-field input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #333;background:#1a1a1a;color:#fff;font-family:'Inter',sans-serif;font-size:1rem}
+.lg-field input:focus{outline:none;border-color:#fff}
+.lg-field input.bad{border-color:#e5484d}
+.lg-err{display:none;color:#ff7a72;font-size:.8rem;margin-top:7px;font-weight:600}
+.lg-err.show{display:block}
+.lg-send{width:100%;justify-content:center;margin-top:24px;padding:15px;font-size:.92rem}
+.lg-note{margin-top:14px;font-size:.78rem;color:#8a8a8a;line-height:1.55;text-align:center}
+.otp-stage{position:relative;height:240px;margin-top:4px}
+.otp-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px}
+.otp-row.shake{animation:otpShake .45s ease}
+@keyframes otpShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-11px)}30%{transform:translateX(10px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}90%{transform:translateX(3px)}}
+.otp-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s;z-index:1}
+.otp-dot.show{opacity:1}
+.otp-box{width:60px;height:60px;border-radius:16px;background:#1a1a1a;border:1.5px solid #3a3a3a;color:#fff;font-family:'Inter',sans-serif;font-size:1.65rem;font-weight:800;text-align:center;caret-color:#fff;padding:0;flex:none;transition:border-color .25s,background-color .5s,color .5s}
+.otp-box:focus{outline:none;border-color:#fff}
+.otp-box:disabled{opacity:1}
+.otp-box.green{background:#0e2e1c;border-color:#22c55e;color:#4ade80}
+.otp-box.err{border-color:#e5484d!important}
+.otp-tile{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:22px;background:linear-gradient(145deg,#16a34a,#22c55e);display:none;align-items:center;justify-content:center;font-size:2.1rem;font-weight:900;color:#fff;box-shadow:0 0 0 10px rgba(34,197,94,.18),0 0 46px 12px rgba(34,197,94,.55);z-index:3}
+.otp-tile.show{display:flex;animation:tilePop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tilePop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#4ade80;left:50%;top:50%;opacity:0;z-index:2;pointer-events:none}
+.spark.go{animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.35)}}
+.otp-msg{display:flex;align-items:center;gap:10px;background:#1f1f1f;border:1px solid #2e2e2e;border-radius:999px;padding:9px 10px 9px 18px;transition:opacity .35s,visibility .35s}
+.otp-msg.hide{opacity:0;visibility:hidden}
+.otp-msg .om-text{flex:1;font-size:.8rem;color:#d4d4d4;line-height:1.45;min-width:0}
+.otp-msg .om-text b{color:#fff;letter-spacing:.08em}
+.otp-msg .om-tag{display:block;font-size:.6rem;font-weight:800;letter-spacing:.22em;color:#8a8a8a;text-transform:uppercase}
+.otp-fill{background:#fff;color:#111;border:none;font-weight:800;font-size:.78rem;padding:8px 18px;border-radius:999px;cursor:pointer;font-family:'Inter',sans-serif;flex:none}
+.otp-fill:hover{background:#e5e5e5}
+.otp-error{display:none;color:#ff7a72;font-size:.85rem;font-weight:600;text-align:center;margin-top:12px}
+.otp-error.show{display:block}
+.otp-done{display:none;text-align:center}
+.otp-done.show{display:block}
+.otp-verified-line{color:#4ade80;font-weight:700;font-size:.92rem;margin-bottom:16px}
+.otp-continue{width:100%;justify-content:center;background:#22c55e;color:#04160a;padding:15px;font-size:.95rem}
+.otp-continue:hover{background:#16a34a;transform:none}
+.otp-foot{margin-top:16px;text-align:center;font-size:.85rem;color:#a3a3a3}
+.otp-foot button{background:none;border:none;color:#fff;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;padding:0}
+.otp-foot button:disabled{color:#8a8a8a;text-decoration:none;cursor:default;font-weight:600}
+.otp-change{display:block;margin:12px auto 0;background:none;border:none;color:#a3a3a3;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px}
+.otp-change:hover{color:#fff}
+@media(max-width:380px){
+  .otp-box{width:52px;height:52px;font-size:1.45rem;border-radius:14px}
+  .otp-row{gap:11px}
+  .login-card{padding:30px 22px 26px}
+}
+
 /* ---------- STICKY CART BAR ---------- */
 .sticky-bar{position:fixed;left:50%;transform:translate(-50%,120px);bottom:16px;z-index:300;background:var(--maroon-dark);color:#fff;border:2px solid var(--yellow);border-radius:999px;display:flex;align-items:center;gap:16px;padding:10px 12px 10px 24px;box-shadow:0 18px 44px rgba(0,0,0,.4);transition:transform .3s ease;max-width:calc(100vw - 24px)}
 .sticky-bar.show{transform:translate(-50%,0)}
@@ -276,6 +349,14 @@ footer a:hover{color:var(--yellow)}
       <a href="#drinks">Drinks</a>
       <a href="#menu">Menu</a>
       <a href="#kitchen">Kitchen</a>
+    </div>
+    <div class="nav-auth">
+      <button class="nav-login" id="navLoginBtn" type="button">Login</button>
+      <div class="nav-user-menu" id="navUserMenu">
+        <div class="num-name" id="numName"></div>
+        <div class="num-phone" id="numPhone"></div>
+        <button id="logoutBtn" type="button">Logout</button>
+      </div>
     </div>
     <a class="btn nav-book" href="#book">Book a Table</a>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -593,6 +674,69 @@ footer a:hover{color:var(--yellow)}
   </div>
 </footer>
 
+<!-- ================= LOGIN / OTP MODAL ================= -->
+<div class="login-overlay" id="loginModal" role="dialog" aria-modal="true" aria-label="Login">
+  <div class="login-card">
+    <button class="login-close" id="loginClose" type="button" aria-label="Close login">×</button>
+
+    <div id="loginStep1">
+      <div class="lg-logo">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M8 30h32c0 6.6-5.4 12-12 12h-8C13.4 42 8 36.6 8 30Z" fill="#FFC531"/>
+          <path d="M6 30h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 6c-2.5 3.2 2.5 4.8 0 8M33 8c-2.5 3.2 2.5 4.8 0 8M15 8c-2.5 3.2 2.5 4.8 0 8" stroke="#FFC531" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <span class="lname">FERIT FOOD</span>
+          <span class="ltag">ASIAN WOK KITCHEN</span>
+        </span>
+      </div>
+      <h3 class="lg-h">Welcome back</h3>
+      <p class="lg-sub">Log in with your mobile number to book faster and reorder your favourites.</p>
+      <div class="lg-field">
+        <label for="lgName">Your Name</label>
+        <input type="text" id="lgName" placeholder="e.g. Aarav Sharma" autocomplete="name">
+        <p class="lg-err" id="lgNameErr">Please enter your name (at least 2 characters).</p>
+      </div>
+      <div class="lg-field">
+        <label for="lgPhone">Mobile Number</label>
+        <input type="tel" id="lgPhone" placeholder="98XXXXXXXX" autocomplete="tel" inputmode="numeric">
+        <p class="lg-err" id="lgPhoneErr">Enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9).</p>
+      </div>
+      <button class="btn lg-send" id="lgSendBtn" type="button">Send OTP</button>
+      <p class="lg-note">Demo login — the code appears on this screen (no SMS is sent).</p>
+    </div>
+
+    <div id="loginStep2" style="display:none">
+      <h3 class="lg-h" id="otpTitle">Verify your number</h3>
+      <p class="lg-sub" id="otpSub">Enter the 4-digit code we sent to you.</p>
+      <div class="otp-stage" id="otpStage">
+        <span class="otp-dot" id="otpDot"></span>
+        <div class="otp-row" id="otpRow">
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+          <input class="otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+        </div>
+        <div class="otp-tile" id="otpTile">✓</div>
+        <div id="sparkBox" style="position:absolute;inset:0;pointer-events:none"></div>
+      </div>
+      <div class="otp-msg" id="otpMsg">
+        <span class="om-text"><span class="om-tag">Message · OTP</span><b id="otpMsgCode">----</b> is your verification code.</span>
+        <button class="otp-fill" id="otpFillBtn" type="button">Fill</button>
+      </div>
+      <p class="otp-error" id="otpError"></p>
+      <div class="otp-done" id="otpDone">
+        <div class="otp-verified-line">✓ Verified and secure</div>
+        <button class="btn otp-continue" id="otpContinue" type="button">Continue</button>
+      </div>
+      <p class="otp-foot" id="otpFoot">Didn't receive the code? <button id="otpResendBtn" type="button" disabled>Resend in 24s</button></p>
+      <button class="otp-change" id="otpChange" type="button">Change number</button>
+    </div>
+
+  </div>
+</div>
+
 <!-- ================= STICKY CART BAR ================= -->
 <div class="sticky-bar" id="stickyBar">
   <span class="sb-info"><span id="sbCount">0 items</span><b id="sbTotal">₹0</b></span>
@@ -903,6 +1047,330 @@ ba.addEventListener('pointercancel', function(){baDown = false;});
 
 /* ==================== INIT ==================== */
 renderCart();
+
+/* ==================== LOGIN / OTP ==================== */
+var RESEND_SECS = 24;
+var loginModal = document.getElementById('loginModal');
+var navLoginBtn = document.getElementById('navLoginBtn');
+var navUserMenu = document.getElementById('navUserMenu');
+var otpBoxes = Array.prototype.slice.call(document.querySelectorAll('.otp-box'));
+var currentOtp = null, pendingName = '', pendingPhone = '';
+var resendTimer = null, resendLeft = 0, otpAnimating = false, otpDoneOk = false;
+
+function genOtp(){return String(Math.floor(1000 + Math.random()*9000));}
+function validPhone(p){return /^[6-9]\d{9}$/.test(p);}
+function codesMatch(a, b){return a === b;}
+function getUser(){
+  try{
+    var u = JSON.parse(localStorage.getItem('feritfood_user'));
+    return (u && u.name && u.phone) ? u : null;
+  }catch(e){return null;}
+}
+function firstNameOf(n){var parts = (n || '').trim().split(/\s+/); return parts[0] || 'Guest';}
+function updateNavAuth(){
+  var u = getUser();
+  if(u){
+    navLoginBtn.textContent = 'Hi, ' + firstNameOf(u.name);
+    navLoginBtn.classList.add('logged');
+    document.getElementById('numName').textContent = u.name;
+    document.getElementById('numPhone').textContent = '+91 ' + u.phone;
+  } else {
+    navLoginBtn.textContent = 'Login';
+    navLoginBtn.classList.remove('logged');
+    navUserMenu.classList.remove('open');
+  }
+}
+function prefillBooking(){
+  var u = getUser(); if(!u) return;
+  var n = document.getElementById('bkName'), p = document.getElementById('bkPhone');
+  if(n && !n.value) n.value = u.name;
+  if(p && !p.value) p.value = u.phone;
+}
+function showLoginStep(n){
+  document.getElementById('loginStep1').style.display = (n === 1) ? 'block' : 'none';
+  document.getElementById('loginStep2').style.display = (n === 2) ? 'block' : 'none';
+}
+function openLogin(){
+  resetOtpUI();
+  showLoginStep(1);
+  loginModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){document.getElementById('lgName').focus();}, 60);
+}
+function closeLogin(force){
+  if(otpAnimating && !force) return;
+  loginModal.classList.remove('open');
+  document.body.style.overflow = '';
+  stopResendTimer();
+}
+navLoginBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  if(getUser()){ navUserMenu.classList.toggle('open'); }
+  else { openLogin(); }
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.nav-auth')) navUserMenu.classList.remove('open');
+});
+document.getElementById('logoutBtn').addEventListener('click', function(){
+  try{localStorage.removeItem('feritfood_user');}catch(err){}
+  navUserMenu.classList.remove('open');
+  updateNavAuth();
+});
+document.getElementById('loginClose').addEventListener('click', function(){closeLogin(false);});
+loginModal.addEventListener('click', function(e){ if(e.target === loginModal) closeLogin(false); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && loginModal.classList.contains('open')) closeLogin(false);
+});
+
+/* ---- Step 1: name + phone ---- */
+function setFieldError(input, errEl, bad){
+  input.classList.toggle('bad', bad);
+  errEl.classList.toggle('show', bad);
+  return !bad;
+}
+var lgName = document.getElementById('lgName'), lgPhone = document.getElementById('lgPhone');
+[lgName, lgPhone].forEach(function(el){
+  el.addEventListener('input', function(){
+    el.classList.remove('bad');
+    el.parentNode.querySelector('.lg-err').classList.remove('show');
+  });
+  el.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('lgSendBtn').click(); }
+  });
+});
+document.getElementById('lgSendBtn').addEventListener('click', function(){
+  var name = lgName.value.trim();
+  var digits = lgPhone.value.replace(/\D/g, '');
+  if(digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+  var okName = setFieldError(lgName, document.getElementById('lgNameErr'), name.length < 2);
+  var okPhone = setFieldError(lgPhone, document.getElementById('lgPhoneErr'), !validPhone(digits));
+  if(!okName || !okPhone) return;
+  pendingName = name; pendingPhone = digits;
+  startOtpRound();
+  showLoginStep(2);
+  setTimeout(function(){otpBoxes[0].focus();}, 60);
+});
+
+/* ---- Step 2: OTP round, resend timer, reset ---- */
+function startOtpRound(){
+  currentOtp = genOtp();
+  resetOtpUI();
+  document.getElementById('otpSub').textContent = 'Enter the 4-digit code we sent to •••••• ' + pendingPhone.slice(-4) + '.';
+  document.getElementById('otpMsgCode').textContent = currentOtp;
+  startResendTimer();
+}
+function resetOtpUI(){
+  otpAnimating = false; otpDoneOk = false;
+  otpBoxes.forEach(function(b){
+    b.value = ''; b.disabled = false;
+    b.classList.remove('green', 'err');
+    b.removeAttribute('style');
+  });
+  document.getElementById('otpRow').classList.remove('shake');
+  document.getElementById('otpMsg').classList.remove('hide');
+  document.getElementById('otpError').classList.remove('show');
+  document.getElementById('otpDone').classList.remove('show');
+  document.getElementById('otpFoot').style.display = '';
+  document.getElementById('otpChange').style.display = '';
+  document.getElementById('otpTile').classList.remove('show');
+  document.getElementById('otpDot').classList.remove('show');
+  document.getElementById('sparkBox').innerHTML = '';
+  var t = document.getElementById('otpTitle');
+  t.textContent = 'Verify your number';
+  t.classList.remove('green');
+  document.getElementById('otpSub').textContent = 'Enter the 4-digit code we sent to you.';
+}
+function startResendTimer(){
+  stopResendTimer();
+  resendLeft = RESEND_SECS;
+  renderResend();
+  resendTimer = setInterval(function(){
+    resendLeft--;
+    renderResend();
+    if(resendLeft <= 0) stopResendTimer();
+  }, 1000);
+}
+function stopResendTimer(){ if(resendTimer){ clearInterval(resendTimer); resendTimer = null; } }
+function renderResend(){
+  var btn = document.getElementById('otpResendBtn');
+  if(resendLeft > 0){ btn.disabled = true; btn.textContent = 'Resend in ' + resendLeft + 's'; }
+  else { btn.disabled = false; btn.textContent = 'Resend code'; }
+}
+document.getElementById('otpResendBtn').addEventListener('click', function(){
+  if(resendLeft > 0 || otpAnimating) return;
+  currentOtp = genOtp();
+  document.getElementById('otpMsgCode').textContent = currentOtp;
+  otpBoxes.forEach(function(b){ b.value = ''; b.classList.remove('err'); });
+  document.getElementById('otpError').classList.remove('show');
+  document.getElementById('otpMsg').classList.remove('hide');
+  otpBoxes[0].focus();
+  startResendTimer();
+});
+document.getElementById('otpChange').addEventListener('click', function(){
+  if(otpAnimating) return;
+  stopResendTimer();
+  showLoginStep(1);
+  setTimeout(function(){lgPhone.focus();}, 60);
+});
+
+/* ---- OTP boxes: typing, paste, backspace, arrows ---- */
+function checkOtpComplete(){
+  if(otpAnimating || otpDoneOk) return;
+  var code = otpBoxes.map(function(b){return b.value;}).join('');
+  if(code.length < 4) return;
+  if(codesMatch(code, currentOtp)) runOtpSuccess();
+  else runOtpWrong();
+}
+function runOtpWrong(){
+  var row = document.getElementById('otpRow');
+  otpBoxes.forEach(function(b){ b.classList.add('err'); });
+  row.classList.add('shake');
+  var err = document.getElementById('otpError');
+  err.textContent = 'Wrong code — try again';
+  err.classList.add('show');
+  setTimeout(function(){
+    row.classList.remove('shake');
+    otpBoxes.forEach(function(b){ b.classList.remove('err'); b.value = ''; });
+    otpBoxes[0].focus();
+  }, 480);
+}
+document.getElementById('otpFillBtn').addEventListener('click', function(){
+  if(!currentOtp || otpAnimating) return;
+  for(var j = 0; j < 4; j++) otpBoxes[j].value = currentOtp.charAt(j);
+  checkOtpComplete();
+});
+otpBoxes.forEach(function(box, i){
+  box.addEventListener('input', function(){
+    var v = box.value.replace(/\D/g, '');
+    box.value = v ? v.charAt(v.length - 1) : '';
+    if(box.value && i < 3) otpBoxes[i + 1].focus();
+    checkOtpComplete();
+  });
+  box.addEventListener('keydown', function(e){
+    if(e.key === 'Backspace'){
+      if(box.value){ box.value = ''; e.preventDefault(); }
+      else if(i > 0){ otpBoxes[i - 1].focus(); otpBoxes[i - 1].value = ''; e.preventDefault(); }
+    } else if(e.key === 'ArrowLeft' && i > 0){ e.preventDefault(); otpBoxes[i - 1].focus(); }
+    else if(e.key === 'ArrowRight' && i < 3){ e.preventDefault(); otpBoxes[i + 1].focus(); }
+  });
+  box.addEventListener('paste', function(e){
+    e.preventDefault();
+    var cd = e.clipboardData || window.clipboardData;
+    var text = cd ? cd.getData('text').replace(/\D/g, '').slice(0, 4) : '';
+    if(!text) return;
+    for(var j = 0; j < 4; j++) otpBoxes[j].value = text.charAt(j) || '';
+    otpBoxes[Math.min(text.length, 3)].focus();
+    checkOtpComplete();
+  });
+  box.addEventListener('focus', function(){ box.select(); });
+});
+
+/* ---- Success: lift → ring orbit → green → contract → glowing tile ---- */
+function runOtpSuccess(){
+  otpAnimating = true;
+  stopResendTimer();
+  otpBoxes.forEach(function(b){ b.disabled = true; });
+  document.getElementById('otpMsg').classList.add('hide');
+  document.getElementById('otpError').classList.remove('show');
+  var stage = document.getElementById('otpStage');
+  var sr = stage.getBoundingClientRect();
+  var cx = sr.width / 2, cy = sr.height / 2;
+  var R = (sr.width < 340) ? 74 : 85;
+  var centers = otpBoxes.map(function(b){
+    var r = b.getBoundingClientRect();
+    return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, w: r.width, h: r.height };
+  });
+  otpBoxes.forEach(function(b, i){
+    b.style.position = 'absolute';
+    b.style.left = (centers[i].x - centers[i].w / 2) + 'px';
+    b.style.top = (centers[i].y - centers[i].h / 2) + 'px';
+    b.style.margin = '0';
+    b.style.zIndex = '2';
+  });
+  void stage.offsetWidth; /* lock in start positions before animating */
+  document.getElementById('otpDot').classList.add('show');
+  otpBoxes.forEach(function(b){ b.classList.add('green'); });
+  function ringPos(i, thetaDeg, radius){
+    var a = (-90 + i * 90 + thetaDeg) * Math.PI / 180;
+    return { x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) };
+  }
+  function setBox(i, x, y){
+    otpBoxes[i].style.left = (x - centers[i].w / 2) + 'px';
+    otpBoxes[i].style.top = (y - centers[i].h / 2) + 'px';
+  }
+  function easeInOut(t){ return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+  var GATHER = 300, ORBIT = 1050, CONTRACT = 580, start = null;
+  function frame(ts){
+    if(!start) start = ts;
+    var t = ts - start, i, pos, rp;
+    if(t < GATHER){
+      var p = easeOut(t / GATHER);
+      for(i = 0; i < 4; i++){
+        rp = ringPos(i, 0, R);
+        setBox(i, centers[i].x + (rp.x - centers[i].x) * p, centers[i].y + (rp.y - centers[i].y) * p);
+      }
+      requestAnimationFrame(frame);
+    } else if(t < GATHER + ORBIT){
+      var theta = easeInOut((t - GATHER) / ORBIT) * 450;
+      for(i = 0; i < 4; i++){ pos = ringPos(i, theta, R); setBox(i, pos.x, pos.y); }
+      requestAnimationFrame(frame);
+    } else if(t < GATHER + ORBIT + CONTRACT){
+      var q = (t - GATHER - ORBIT) / CONTRACT, e = q * q;
+      for(i = 0; i < 4; i++){
+        pos = ringPos(i, 450 + e * 90, R * (1 - e));
+        setBox(i, pos.x, pos.y);
+        otpBoxes[i].style.transform = 'scale(' + (1 - e * 0.45) + ')';
+        otpBoxes[i].style.opacity = String(1 - Math.max(0, q - 0.55) / 0.45);
+      }
+      requestAnimationFrame(frame);
+    } else {
+      finishOtpSuccess();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function finishOtpSuccess(){
+  otpBoxes.forEach(function(b){ b.style.visibility = 'hidden'; });
+  document.getElementById('otpDot').classList.remove('show');
+  document.getElementById('otpTile').classList.add('show');
+  spawnSparks();
+  var t = document.getElementById('otpTitle');
+  t.textContent = 'Verified successfully';
+  t.classList.add('green');
+  document.getElementById('otpSub').textContent = 'Your number has been verified.';
+  document.getElementById('otpFoot').style.display = 'none';
+  document.getElementById('otpChange').style.display = 'none';
+  document.getElementById('otpDone').classList.add('show');
+  otpAnimating = false;
+  otpDoneOk = true;
+  setTimeout(function(){ document.getElementById('otpContinue').focus(); }, 80);
+}
+function spawnSparks(){
+  var box = document.getElementById('sparkBox');
+  box.innerHTML = '';
+  for(var i = 0; i < 10; i++){
+    var s = document.createElement('span');
+    s.className = 'spark';
+    var ang = (i / 10) * Math.PI * 2 + Math.random() * 0.6;
+    var dist = 64 + Math.random() * 34;
+    s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+    s.style.setProperty('--dy', (Math.sin(ang) * dist).toFixed(1) + 'px');
+    box.appendChild(s);
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+}
+document.getElementById('otpContinue').addEventListener('click', function(){
+  try{ localStorage.setItem('feritfood_user', JSON.stringify({name: pendingName, phone: pendingPhone})); }catch(e){}
+  closeLogin(true);
+  updateNavAuth();
+  prefillBooking();
+});
+
+/* Login state on page load */
+updateNavAuth();
+prefillBooking();
 </script>
 </body>
 </html>
